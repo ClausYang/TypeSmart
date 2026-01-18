@@ -72,7 +72,7 @@ echo ""
 # 7. 创建 DMG
 echo "💿 创建 DMG 文件..."
 
-DMG_NAME="TypeSmart-1.0.0.dmg"
+DMG_NAME="TypeSmart-1.0.1.dmg"
 DMG_TEMP="dist/dmg_temp"
 DMG_FINAL="dist/$DMG_NAME"
 

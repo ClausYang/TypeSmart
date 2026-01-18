@@ -8,6 +8,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var hotkeyManager: HotkeyManager?
     var audioRecorder: AudioRecorder?
     var volumeWindow: VolumeWindow?  // 改用 VolumeWindow
+    var settingsWindow: NSWindow?  // 设置窗口
     var isRecording = false
     var recordingURL: URL?
     
@@ -69,7 +70,29 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     @objc func openSettings() {
-        NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+        // 如果窗口已存在,直接显示
+        if let window = settingsWindow {
+            window.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+        
+        // 创建设置视图
+        let settingsView = SettingsView()
+        let hostingController = NSHostingController(rootView: settingsView)
+        
+        // 创建窗口
+        let window = NSWindow(contentViewController: hostingController)
+        window.title = "TypeSmart 设置"
+        window.styleMask = [.titled, .closable, .miniaturizable]
+        window.center()
+        window.setFrameAutosaveName("SettingsWindow")
+        
+        // 保存窗口引用
+        settingsWindow = window
+        
+        // 显示窗口
+        window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
     }
     
